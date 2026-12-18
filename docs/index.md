@@ -8,18 +8,9 @@ Kestra 是一款开源的事件驱动编排平台，用声明式 YAML 把定时�
 
 ### 部署步骤
 
-1. 打开计算巢服务实例创建页面，选择部署地域与可用区，填写实例规格、实例密码、管理员邮箱与管理员密码。网络可选择新建 VPC，也可以选择已有的 VPC 与交换机。
-
-   [部署链接](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-0bb7a0b021924f5996e4)
+1. 单击[部署链接](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-0bb7a0b021924f5996e4)，进入服务实例部署界面，根据界面提示，填写参数完成部署。
 
    ![创建服务实例](create-instance.png)
-
-   应用参数需填写管理员邮箱与管理员密码：
-
-   | 参数 | 说明 |
-   | --- | --- |
-   | 管理员邮箱 | Kestra 登录账号，默认 `admin@example.com`，建议改成自己的邮箱 |
-   | 管理员密码 | 8–30 位，需同时包含大写字母、小写字母与数字 |
 
 2. 确认询价明细后点击 **下一步：确认订单**，同意服务协议并点击 **立即创建**。
 

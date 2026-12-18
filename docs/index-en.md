@@ -6,18 +6,9 @@ Kestra is an open-source event-driven orchestration platform: declarative YAML t
 
 ## Deployment
 
-1. Open the service instance creation page, select the region and zone, and provide the instance type, instance password, admin email and admin password. You can create a new VPC or reuse an existing VPC and vSwitch.
-
-   [Deploy link](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-0bb7a0b021924f5996e4)
+1. Click [Deployment Link](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-0bb7a0b021924f5996e4) to enter the service instance deployment page, and fill in the parameters according to the interface prompts to complete the deployment.
 
    ![Create instance](create-instance.png)
-
-   Application parameters:
-
-   | Parameter | Description |
-   | --- | --- |
-   | Admin email | Kestra login account, defaults to `admin@example.com`; use your own address |
-   | Admin password | 8–30 characters, must contain upper case, lower case and digits |
 
 2. Review the price and click **Create**.
 
