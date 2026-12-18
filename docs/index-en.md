@@ -4,10 +4,6 @@
 
 Kestra is an open-source event-driven orchestration platform: declarative YAML turns scheduled jobs, data pipelines, scripts and API calls into observable, retryable workflows, with a built-in web console and REST API. This Compute Nest service runs on a single ECS instance whose image already contains the Docker runtime, and consists of two containers: `kestra/kestra:v2.1.0` (application) and `postgres:18` (metadata storage). The database is only reachable between containers and exposes no external port.
 
-The service is authenticated with the **admin email** and **admin password** you provide at deployment time. The entry point is port 8080 on the instance's public IP.
-
-> This service is community-packaged and is not an official Kestra distribution. Kestra is a trademark of its owner.
-
 ## Deployment
 
 1. Open the service instance creation page, select the region and zone, and provide the instance type, instance password, admin email and admin password. You can create a new VPC or reuse an existing VPC and vSwitch.
