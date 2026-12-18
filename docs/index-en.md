@@ -60,9 +60,6 @@ Workflow definitions and execution history live in the local Docker volumes `pos
 
 ## Security notes
 
-- The login account is the admin email and password you set at deployment; no public default credential exists.
 - The REST API uses Basic authentication with the same credentials; wrong credentials return 401, which is expected.
 - Anonymous usage statistics are disabled through environment variables, so the instance sends no runtime data to external services.
-- PostgreSQL is reachable only between containers; the template opens no external database port.
-- The service is exposed on port 8080 of the public IP. Use a strong password and restrict the source IP range in the security group when access is not needed; for HTTPS, configure a reverse proxy and certificate on the instance.
-- Releasing the instance deletes workflows and execution data, so back up first.
+- The service is reachable straight from the public IP. Use a strong password and restrict the source IP range in the security group when access is not needed; for HTTPS, configure a reverse proxy and certificate on the instance.
