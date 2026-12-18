@@ -2,7 +2,7 @@
 
 ## Overview
 
-Kestra is an open-source event-driven orchestration platform: declarative YAML turns scheduled jobs, data pipelines, scripts and API calls into observable, retryable workflows, with a built-in web console and REST API. This Compute Nest service runs on a single ECS instance whose image already contains the Docker runtime, and consists of two containers: `kestra/kestra:v2.1.0` (application) and `postgres:18` (metadata storage). The database is only reachable between containers and exposes no external port.
+Kestra is an open-source event-driven orchestration platform: declarative YAML turns scheduled jobs, data pipelines, scripts and API calls into observable, retryable workflows, with a built-in web console and REST API.
 
 ## Deployment
 
