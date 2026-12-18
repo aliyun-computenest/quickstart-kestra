@@ -8,27 +8,6 @@ Kestra 是一款开源的事件驱动编排平台，用声明式 YAML 把定时�
 
 > 本服务由社区打包部署，并非 Kestra 官方发行版，Kestra 商标归其各自所有者所有。
 
-## 计费说明
-
-通过此服务模板构建服务不产生费用。用户部署服务实例时，资源费用主要涉及：
-
-- ECS 实例规格（最低 4 vCPU、16 GiB 内存）
-- 系统盘容量（模板固定 200 GiB ESSD）
-- 公网带宽（模板固定 5 Mbps）
-
-计费方式支持按量付费和包年包月，预估费用会在部署前实时展示。
-
-## RAM账号所需权限
-
-若使用 RAM 用户创建服务实例，需要在创建服务实例前为该 RAM 用户添加相应权限。
-
-| 权限策略名称 | 备注 |
-| --- | --- |
-| AliyunECSFullAccess | 管理云服务器 ECS 的权限 |
-| AliyunVPCFullAccess | 管理专有网络 VPC 的权限 |
-| AliyunROSFullAccess | 管理资源编排 ROS 的权限 |
-| AliyunComputeNestUserFullAccess | 管理计算巢服务用户侧资源的权限 |
-
 ## 服务实例部署流程
 
 ### 部署步骤
@@ -38,15 +17,6 @@ Kestra 是一款开源的事件驱动编排平台，用声明式 YAML 把定时�
    [部署链接](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-0bb7a0b021924f5996e4)
 
    ![创建服务实例](create-instance.png)
-
-   可选实例规格：
-
-   | 实例规格 | vCPU | 内存 |
-   | --- | --- | --- |
-   | ecs.u1-c1m4.xlarge | 4 | 16 GiB |
-   | ecs.e-c1m4.xlarge | 4 | 16 GiB |
-   | ecs.u1-c1m4.2xlarge | 8 | 32 GiB |
-   | ecs.e-c1m4.2xlarge | 8 | 32 GiB |
 
    应用参数需填写管理员邮箱与管理员密码：
 

@@ -8,27 +8,6 @@ The service is authenticated with the **admin email** and **admin password** you
 
 > This service is community-packaged and is not an official Kestra distribution. Kestra is a trademark of its owner.
 
-## Billing
-
-Deploying this service template itself is free. When you create a service instance you pay for:
-
-- ECS instance type (minimum 4 vCPU / 16 GiB)
-- System disk (fixed 200 GiB ESSD)
-- Public bandwidth (fixed 5 Mbps)
-
-Both pay-as-you-go and subscription billing are supported, and the estimated cost is shown before deployment.
-
-## Required RAM permissions
-
-A RAM user needs the following policies before creating a service instance.
-
-| Policy name | Description |
-| --- | --- |
-| AliyunECSFullAccess | Manage ECS |
-| AliyunVPCFullAccess | Manage VPC |
-| AliyunROSFullAccess | Manage Resource Orchestration Service |
-| AliyunComputeNestUserFullAccess | Manage Compute Nest consumer-side resources |
-
 ## Deployment
 
 1. Open the service instance creation page, select the region and zone, and provide the instance type, instance password, admin email and admin password. You can create a new VPC or reuse an existing VPC and vSwitch.
@@ -36,15 +15,6 @@ A RAM user needs the following policies before creating a service instance.
    [Deploy link](https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&ServiceId=service-0bb7a0b021924f5996e4)
 
    ![Create instance](create-instance.png)
-
-   Available instance types:
-
-   | Instance type | vCPU | Memory |
-   | --- | --- | --- |
-   | ecs.u1-c1m4.xlarge | 4 | 16 GiB |
-   | ecs.e-c1m4.xlarge | 4 | 16 GiB |
-   | ecs.u1-c1m4.2xlarge | 8 | 32 GiB |
-   | ecs.e-c1m4.2xlarge | 8 | 32 GiB |
 
    Application parameters:
 
