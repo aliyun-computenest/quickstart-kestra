@@ -46,6 +46,13 @@ A RAM user needs the following policies before creating a service instance.
    | ecs.u1-c1m4.2xlarge | 8 | 32 GiB |
    | ecs.e-c1m4.2xlarge | 8 | 32 GiB |
 
+   Application parameters:
+
+   | Parameter | Description |
+   | --- | --- |
+   | Admin email | Kestra login account, defaults to `admin@example.com`; use your own address |
+   | Admin password | 8–30 characters, must contain upper case, lower case and digits |
+
 2. Review the price and click **Create**.
 
 3. When the instance is deployed, the **Outputs** section shows `kestra_8080_url`.
@@ -85,30 +92,6 @@ For security, this deployment **does not mount the host Docker socket**, so task
 
 Workflow definitions and execution history live in the local Docker volumes `postgres-data` and `kestra-data`, and are **deleted when the instance is released**. Back them up beforehand, for example with `docker exec kestra-postgres-1 pg_dump <database>` on the instance.
 
-## Parameters
-
-| Parameter | Description | Default |
-| --- | --- | --- |
-| VpcOption | NewVPC or ExistingVPC | NewVPC |
-| VpcCidrBlock | CIDR of the new VPC | 192.168.0.0/16 |
-| VSwitchCidrBlock | CIDR of the new vSwitch | 192.168.1.0/24 |
-| EcsInstanceType | ECS instance type (4 vCPU / 16 GiB minimum) | none |
-| InstancePassword | ECS login password | none |
-| PayType | PostPaid or PrePaid | PostPaid |
-| PayPeriodUnit / PayPeriod | Billing cycle unit and length | Month / 1 |
-| ZoneId | Availability zone | none |
-| VpcId / VSwitchId | Existing VPC and vSwitch (ExistingVPC only) | empty |
-| KestraAdminEmail | Kestra admin login email, must be a valid address | admin@example.com |
-| KestraAdminPassword | Kestra admin password, 8–30 characters with upper case, lower case and digits | none |
-
-## Outputs
-
-| Output | Description |
-| --- | --- |
-| kestra_8080_url | Kestra URL (port 8080) |
-| QuickStartGuide | Sign in with the admin email and password provided at deployment |
-| NonOfficialNotice, TelemetryNotice, DataPersistenceNotice, DockerTaskNotice | Explanatory texts about the community build, telemetry, persistence and Docker task limits |
-
 ## Security notes
 
 - The login account is the admin email and password you set at deployment; no public default credential exists.
@@ -117,14 +100,3 @@ Workflow definitions and execution history live in the local Docker volumes `pos
 - PostgreSQL is reachable only between containers; the template opens no external database port.
 - The service is exposed on port 8080 of the public IP. Use a strong password and restrict the source IP range in the security group when access is not needed; for HTTPS, configure a reverse proxy and certificate on the instance.
 - Releasing the instance deletes workflows and execution data, so back up first.
-
-## FAQ
-
-**The login page rejects my credentials.**
-Sign in with the admin email and password entered at deployment, not with the ECS instance password.
-
-**Docker-type tasks fail.**
-This deployment does not mount the host `/var/run/docker.sock`, so `io.kestra.plugin.docker.*` tasks are unavailable by default. Use Shell or Python tasks, or mount the socket as described above and accept the privilege risk.
-
-**Workflows disappeared after redeploying.**
-The data volumes are removed with the instance, and a new instance does not inherit the old one's data. Export a database backup beforehand.
