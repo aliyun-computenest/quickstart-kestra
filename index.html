@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="计算巢是阿里云开放给企业应用服务商的服务管理平台。服务商能够在计算巢上发布私有化部署服务，为其客户提供云上软件一键部署的能力；同时也支持全托管模式的服务，赋能服务商托管其客户资源。">
+  <title>中文 - Aliyun 计算巢 x Kestra</title>
+
+  <link rel="shortcut icon" href="img/favicon.ico">
+
+  <link rel="stylesheet" href="https://unpkg.com/purecss@1.0.0/build/pure-min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  
+
+  
+
+  
+  
+
+  
+    <script src="search/main.js"></script>
+  
+
+  
+
+  <script src="js/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-inner">
+        <div class="logo">
+          <img src="./img/logo-2x.png">
+        </div>
+        <div class="nav-list">
+          <ul>
+          
+              <li><a href="#kestra">Kestra社区版计算巢部署文档</a></li>
+              
+                  <li><a href="#_1">服务说明</a></li>
+                  
+              
+                  <li><a href="#_2">服务实例部署流程</a></li>
+                  
+                      <li class="li-h3"><a href="#_3">部署步骤</a></li>
+                  
+              
+                  <li><a href="#_4">首次使用配置</a></li>
+                  
+                      <li class="li-h3"><a href="#1">1. 创建第一个工作流</a></li>
+                  
+                      <li class="li-h3"><a href="#2">2. 定时触发</a></li>
+                  
+                      <li class="li-h3"><a href="#3">3. 任务运行方式</a></li>
+                  
+                      <li class="li-h3"><a href="#4">4. 数据持久化</a></li>
+                  
+              
+                  <li><a href="#_5">安全与使用说明</a></li>
+                  
+              
+          
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="content theme-github">
+      
+      <div class="content-inner">        
+        
+        <h1 id="kestra">Kestra社区版计算巢部署文档</h1>
+<h2 id="_1">服务说明</h2>
+<p>Kestra 是一款开源的事件驱动编排平台，用声明式 YAML 把定时任务、数据管道、脚本与 API 编排成可观测、可重试的工作流，自带 Web 控制台与 REST API。</p>
+<h2 id="_2">服务实例部署流程</h2>
+<h3 id="_3">部署步骤</h3>
+<ol>
+<li>单击<a href="https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&amp;ServiceId=service-0bb7a0b021924f5996e4">部署链接</a>，进入服务实例部署界面，根据界面提示，填写参数完成部署。</li>
+</ol>
+<p><img alt="创建服务实例" src="create-instance.png" /></p>
+<ol>
+<li>
+<p>确认询价明细后点击 <strong>下一步：确认订单</strong>，同意服务协议并点击 <strong>立即创建</strong>。</p>
+</li>
+<li>
+<p>等待服务实例部署完成。部署完成后，在服务实例详情页的 <strong>输出</strong> 区域查看 <code>kestra_8080_url</code> 访问地址。服务详情页信息如下：</p>
+</li>
+</ol>
+<p><img alt="服务详情" src="service-detail.png" /></p>
+<ol>
+<li>用浏览器打开 <code>http://&lt;实例公网IP&gt;:8080</code>，使用部署时填写的管理员邮箱与密码登录，即可创建工作流。</li>
+</ol>
+<p><img alt="Kestra 控制台" src="app.png" /></p>
+<h2 id="_4">首次使用配置</h2>
+<h3 id="1">1. 创建第一个工作流</h3>
+<p>登录后在 Code 页新建 YAML 工作流，最少包含 <code>id</code>、<code>namespace</code> 与 <code>tasks</code> 三段：</p>
+<pre><code class="language-yaml">id: hello
+namespace: demo
+tasks:
+  - id: say_hello
+    type: io.kestra.plugin.core.log.Log
+    message: &quot;hello from kestra&quot;
+</code></pre>
+<p>点 Execute 运行，在 Executions 页查看每一步的状态与日志。</p>
+<h3 id="2">2. 定时触发</h3>
+<p>在工作流里加 <code>schedule</code> 触发器即可按 cron 表达式定时执行，无需额外部署调度器。</p>
+<h3 id="3">3. 任务运行方式</h3>
+<p>出于安全考虑，本部署<strong>未挂载宿主机 Docker 套接字</strong>，因此默认不支持以 Docker 容器方式运行任务（<code>io.kestra.plugin.docker.*</code> 类任务会失败）。Shell、Python 脚本等进程内任务不受影响。确需 Docker 任务运行器时，请自行在实例的 <code>/opt/kestra/docker-compose.yml</code> 中挂载 <code>/var/run/docker.sock</code> 后重启，并自行承担相应权限风险。</p>
+<h3 id="4">4. 数据持久化</h3>
+<p>工作流定义与执行记录保存在实例本地的 <code>postgres-data</code>、<code>kestra-data</code> 两个 Docker 数据卷中，<strong>随实例释放而删除</strong>。请在释放前自行备份，例如在实例上执行 <code>docker exec kestra-postgres-1 pg_dump &lt;数据库名&gt;</code> 导出元数据库。</p>
+<h2 id="_5">安全与使用说明</h2>
+<ul>
+<li>REST API 使用 Basic 认证（同一组管理员凭据），凭据错误返回 401，属预期行为。</li>
+<li>已通过环境变量默认关闭匿名使用统计上报，实例不会向外部服务发送运行数据。</li>
+<li>服务直接暴露在公网 IP 上，请使用强密码，不需要访问时在安全组中限制来源 IP；如需 HTTPS，可在实例上自行配置反向代理与证书。</li>
+</ul>
+        
+      </div>
+
+      <div class="copyrights">© 2009-2022 Aliyun.com 版权所有</div>
+    </div>
+  </div>
+  
+  <!--
+  MkDocs version      : 1.6.1
+  Docs Build Date UTC : 2026-12-18 08:35:10.849523+00:00
+  -->
+</body>
+</html>
